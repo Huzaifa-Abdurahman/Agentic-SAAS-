@@ -1,0 +1,62 @@
+<div class="cyber-grid-bg"></div>
+
+<div class="auth-container">
+  <div class="terminal-card">
+    <div class="scan-line"></div>
+
+    <div class="text-center mb-4" style="margin-bottom: 2rem">
+      <div style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem">
+        <span class="material-icons-outlined">fingerprint</span>
+      </div>
+      <h2 style="margin: 0; text-transform: uppercase; letter-spacing: 3px">New Protocol</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem">Registering new neural pattern</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()">
+      <div class="hud-group">
+        <label class="hud-label">Assign Codename</label>
+        <input
+          type="text"
+          class="hud-input"
+          placeholder="Username"
+          [(ngModel)]="user.username"
+          name="username"
+          required
+        />
+      </div>
+
+      <div class="hud-group">
+        <label class="hud-label">Comms Frequency</label>
+        <input
+          type="email"
+          class="hud-input"
+          placeholder="user@example.com"
+          [(ngModel)]="user.email"
+          name="email"
+          required
+        />
+      </div>
+
+      <div class="hud-group">
+        <label class="hud-label">Encryption Key</label>
+        <input
+          type="password"
+          class="hud-input"
+          placeholder="Create Password"
+          [(ngModel)]="user.password"
+          name="password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-access" [disabled]="isLoading">
+        {{ isLoading ? 'Processing...' : 'Deploy Agent' }}
+      </button>
+
+      <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem">
+        <span style="color: var(--text-muted)">Already active? </span>
+        <a routerLink="/login" class="link-alt">Return to Login</a>
+      </div>
+    </form>
+  </div>
+</div>

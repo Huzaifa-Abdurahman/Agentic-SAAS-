@@ -1,0 +1,66 @@
+<div class="shop-page">
+  <div class="container">
+    <div class="page-header" style="text-align: center; margin-bottom: 3rem">
+      <h1 class="page-title">Pricing Plans</h1>
+      <p class="page-subtitle">Simple, transparent pricing for everyone.</p>
+    </div>
+
+    <div
+      class="pricing-grid"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem"
+    >
+      @for (plan of plans; track plan.id) {
+      <div
+        class="pricing-card"
+        [class.featured]="plan.featured"
+        style="border: 1px solid #ddd; padding: 2rem; border-radius: 8px; position: relative"
+      >
+        @if (plan.featured) {
+        <div
+          class="plan-badge"
+          style="
+            background: blue;
+            color: white;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+          "
+        >
+          <span>MOST POPULAR</span>
+        </div>
+        }
+
+        <div class="plan-header">
+          <h3 class="plan-name">{{ plan.name }}</h3>
+          <div class="plan-price" style="font-size: 2rem; font-weight: bold">
+            <span class="currency">$</span>
+            <span class="amount">{{ plan.price }}</span>
+            <span class="period" style="font-size: 1rem; color: #666">/month</span>
+          </div>
+        </div>
+
+        <ul class="plan-features" style="list-style: none; padding: 1rem 0">
+          @for (feature of plan.features; track $index) {
+          <li style="margin-bottom: 0.5rem">
+            <span class="check-icon" style="color: green">✓</span>
+            {{ feature }}
+          </li>
+          }
+        </ul>
+
+        <button
+          class="btn"
+          [style.background-color]="plan.featured ? 'blue' : '#f0f0f0'"
+          [style.color]="plan.featured ? 'white' : 'black'"
+          style="width: 100%; padding: 10px; border: none; border-radius: 4px; cursor: pointer"
+        >
+          {{ plan.featured ? 'Get Started' : 'Choose Plan' }}
+        </button>
+      </div>
+      }
+    </div>
+  </div>
+</div>

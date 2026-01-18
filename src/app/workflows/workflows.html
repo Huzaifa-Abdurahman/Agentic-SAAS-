@@ -1,0 +1,41 @@
+<div class="workflows-page">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Workflows</h1>
+      <p class="page-subtitle">Pre-built automation templates ready to deploy in minutes</p>
+    </div>
+
+    <div class="workflows-grid">
+      @for (workflow of workflows; track workflow.id) {
+      <div class="workflow-card">
+        <div class="workflow-icon">{{ workflow.icon }}</div>
+
+        <h3 class="workflow-name">{{ workflow.name }}</h3>
+        <p class="workflow-description">{{ workflow.description }}</p>
+
+        <div class="workflow-steps">
+          @for (step of workflow.steps; track $index) {
+          <div class="step-item">
+            <span class="step-number">{{ $index + 1 }}</span>
+            <span class="step-text">{{ step }}</span>
+          </div>
+          }
+        </div>
+
+        <button class="btn btn-primary" routerLink="/contact">Activate Workflow</button>
+      </div>
+      }
+    </div>
+
+    <div class="custom-workflow-section">
+      <div class="custom-card">
+        <h3>Build Your Own Workflow</h3>
+        <p>
+          Need something specific? Our team specializes in creating custom workflows tailored to
+          your exact business requirements and processes.
+        </p>
+        <button class="btn btn-secondary" routerLink="/contact">Request Custom Workflow</button>
+      </div>
+    </div>
+  </div>
+</div>

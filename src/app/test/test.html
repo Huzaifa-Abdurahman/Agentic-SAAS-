@@ -1,0 +1,26 @@
+<div class="container">
+  <h2>Student Management</h2>
+
+  <input type="text" [(ngModel)]="student.name" placeholder="Name" />
+  <input type="text" [(ngModel)]="student.email" placeholder="Email" />
+
+  <div class="actions">
+    <button (click)="create()">Create</button>
+    <button (click)="update()">Update</button>
+    <button (click)="clearForm()">Clear</button>
+  </div>
+
+  <hr />
+
+  <ul>
+    @for (s of students(); track s.id) {
+    <li>
+      <span>{{ s.name }} ({{ s.email }})</span>
+      <button (click)="editStudent(s)">Edit</button>
+      <button (click)="del(s.id)">Delete</button>
+    </li>
+    } @empty {
+    <p>No students found.</p>
+    }
+  </ul>
+</div>

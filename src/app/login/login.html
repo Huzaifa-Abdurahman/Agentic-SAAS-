@@ -1,0 +1,52 @@
+<div class="cyber-grid-bg"></div>
+<div class="auth-container">
+  <div class="terminal-card">
+    <div class="scan-line"></div>
+    <div class="text-center mb-4" style="margin-bottom: 2rem">
+      <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem">
+        <span class="material-icons-outlined">lock_open</span>
+      </div>
+      <h2 style="margin: 0; text-transform: uppercase; letter-spacing: 3px">System Access</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem">Identity verification required</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="hud-group">
+        <label class="hud-label">Operative ID</label>
+        <input
+          type="text"
+          class="hud-input"
+          placeholder="Enter Username"
+          [(ngModel)]="credentials.username"
+          name="username"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="hud-group">
+        <label class="hud-label">Security Key</label>
+        <input
+          type="password"
+          class="hud-input"
+          placeholder="••••••••"
+          [(ngModel)]="credentials.password"
+          name="password"
+        />
+      </div>
+
+      <button type="submit" class="btn-access">Initialize Uplink</button>
+
+      <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem">
+        <span style="color: var(--text-muted)">No clearance? </span>
+        <a routerLink="/register" class="link-alt">Request Protocol</a>
+      </div>
+    </form>
+
+    <div
+      *ngIf="errorMessage"
+      style="color: #ef4444; margin-top: 1rem; text-align: center; font-size: 0.9rem"
+    >
+      ⚠ {{ errorMessage }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,311 @@
+/* --- GLOBAL --- */
+:host {
+  --bg-dark: #0b0f19;
+  --primary: #0b0e18;
+  --accent: #dceae8;
+  --text-silver: #cbd5e1; /* The new text color (Soft Silver) */
+}
+
+.hero-section {
+  position: relative;
+  height: 100vh; /* Full Viewport Height */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Align text to left, or center if preferred */
+  padding: 0 8%;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+/* --- 3D BACKGROUND (THE ROBOT) --- */
+.spline-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Puts it BEHIND the text */
+}
+
+.spline-bg iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2); /* Slight zoom to make robot bigger */
+}
+
+/* Overlay: Dark fade from left to right so text is readable */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 15, 25, 0.9) 0%,
+    rgba(11, 15, 25, 0.4) 60%,
+    transparent 100%
+  );
+  pointer-events: none; /* Lets you click/rotate the robot through the fade */
+}
+
+/* --- HERO CONTENT --- */
+.hero-content {
+  position: relative;
+  z-index: 10; /* Puts it ON TOP of robot */
+  max-width: 650px;
+}
+
+/* Title Styling */
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem); /* Massive Tech Font */
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+
+  /* The New Text Color */
+  color: var(--text-silver);
+  text-shadow: 0 0 30px rgba(226, 232, 240, 0.1);
+
+  /* Scroll Animation (Fade out as you scroll down) */
+  animation: fadeOutOnScroll linear;
+  animation-timeline: view();
+  animation-range: exit -100px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #28292b, #828a89); /* Brighter Gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4)); /* Glow Effect */
+}
+
+/* Subtitle Styling */
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: #94a3b8; /* Darker Slate for contrast */
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  max-width: 500px;
+
+  /* Entrance Animation */
+  opacity: 0;
+  animation: slideUpFade 1s ease-out 0.2s forwards;
+}
+
+/* Button Styling */
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: slideUpFade 1s ease-out 0.4s forwards;
+}
+
+.btn-primary {
+  padding: 16px 36px;
+  background: rgba(8, 9, 15, 0.9);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  backdrop-filter: blur(10px); /* Glass button */
+  box-shadow: 0 0 20px rgba(40, 40, 56, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 40px rgba(189, 190, 234, 0.6);
+}
+
+.btn-secondary {
+  padding: 16px 36px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(19, 19, 19, 0.1);
+  color: var(--text-silver);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* --- ANIMATIONS --- */
+
+/* Text slides up and fades in on load */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Text fades out and moves up as you scroll down (Parallax feel) */
+@keyframes fadeOutOnScroll {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100px);
+    filter: blur(10px);
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .hero-section {
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .hero-content {
+    margin-top: 150px; /* Push text down so it doesn't cover robot face */
+  }
+
+  .hero-overlay {
+    /* On mobile, darken the whole screen so text pops over the robot */
+    background: linear-gradient(180deg, rgba(11, 15, 25, 0.3) 0%, rgba(11, 15, 25, 0.9) 100%);
+  }
+}
+/* --- FEATURES SECTION --- */
+.features-section {
+  padding: 8rem 5%;
+  background: #0b0f19; /* Void Navy */
+  position: relative;
+  z-index: 2; /* Ensures it sits above any hero overflow */
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  animation: fadeUp 0.8s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 10%;
+}
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #94a3b8; /* Slate 400 */
+}
+
+/* GRID LAYOUT */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* GLASS CARD DESIGN */
+.feature-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2.5rem;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+
+  /* Scroll Animation */
+  opacity: 0;
+  animation: fadeUp 0.6s ease-out forwards;
+  animation-timeline: view();
+  animation-range: entry 50px;
+}
+
+.feature-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(152, 153, 195, 0.3); /* Indigo Border on Hover */
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* ICON BOXES (Replacing Emojis) */
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.icon-box svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Icon Glow Colors */
+.glow-blue {
+  background: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+.glow-teal {
+  background: rgba(45, 212, 191, 0.1);
+  color: #2dd4bf;
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.2);
+}
+
+.glow-purple {
+  background: rgba(168, 85, 247, 0.1);
+  color: #211d46;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.glow-cyan {
+  background: rgba(6, 182, 212, 0.1);
+  color: #b8d6db;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+}
+
+/* TEXT STYLES */
+.feature-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  color: #e2e8f0;
+  margin-bottom: 0.75rem;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* GENERIC ANIMATION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

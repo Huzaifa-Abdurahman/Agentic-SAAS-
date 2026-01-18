@@ -1,0 +1,74 @@
+<div class="agents-page">
+  <div class="container">
+    <div class="page-header">
+      <div class="header-text gsap-header-text">
+        <h1 class="page-title">Deploy Your <span class="gradient-text">AI Workforce</span></h1>
+        <p class="page-subtitle">
+          Meet intelligent agents ready to automate your business operations 24/7.
+        </p>
+      </div>
+
+      <div class="agent-model-container gsap-3d-model">
+        <iframe
+          src="https://my.spline.design/genkubgreetingrobot-2l9IHymKymmCepHUIG7BtUBs/"
+          frameborder="0"
+          width="100%"
+          height="100%"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="agents-grid" #agentsGrid>
+      @for (agent of agents; track agent.id) {
+      <div class="agent-card-wrapper gsap-agent-card">
+        <div class="agent-card glass-layer-main">
+          <div class="agent-header">
+            <span class="agent-icon glow-icon">{{ agent.icon }}</span>
+            <span class="agent-status" [ngClass]="'status-' + agent.status">
+              <span class="status-dot"></span>
+              {{ agent.status === 'active' ? 'Operational' : 'In Development' }}
+            </span>
+          </div>
+
+          <h2 class="agent-name">{{ agent.name }}</h2>
+          <p class="agent-description">{{ agent.description }}</p>
+
+          <div class="agent-features">
+            <h4>Core Capabilities</h4>
+            <ul>
+              @for (feature of agent.features; track $index) {
+              <li><span class="check">⚡</span> {{ feature }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="agent-actions">
+            <button
+              class="btn"
+              [ngClass]="agent.status === 'active' ? 'btn-primary' : 'btn-glass'"
+              routerLink="/contact"
+            >
+              {{ agent.status === 'active' ? 'Deploy Agent' : 'Join Waitlist' }}
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+    <div class="additional-section gsap-footer-banner">
+      <div class="info-card glass-banner">
+        <div class="info-text">
+          <h3>Need a Specialized Neural Network?</h3>
+          <p>
+            We build custom AI agents tailored to your specific enterprise workflows and data
+            structures.
+          </p>
+        </div>
+        <button class="btn btn-secondary glow-button" routerLink="/contact">
+          Request Custom Build
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

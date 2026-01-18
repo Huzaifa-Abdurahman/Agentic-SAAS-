@@ -1,1 +1,67 @@
 /* You can add global styles to this file, and also import other style files */
+/* styles.css - Add this to your global styles.css file */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* CSS Variables - Your Theme Colors */
+:root {
+  --void-navy: #0b0f19;
+  --electric-indigo: #bfbfcf;
+  --agentic-teal: #d6f2ee;
+  --starlight-gray: #e2e8f0;
+  --dark-surface: #1a1f2e;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--void-navy);
+  color: var(--starlight-gray);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: white;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--electric-indigo);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--agentic-teal);
+}

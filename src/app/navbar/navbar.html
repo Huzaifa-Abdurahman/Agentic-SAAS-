@@ -1,0 +1,86 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a routerLink="/" (click)="closeMenu()">
+          <div class="logo-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 2L2 7L12 12L22 7L12 2Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2 17L12 22L22 17"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2 7V17"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M22 7V17"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 12V22"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <span class="logo-text">AgenticFlow</span>
+        </a>
+      </div>
+
+      <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-links" [class.active]="isMenuOpen">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a routerLink="/agents" routerLinkActive="active" (click)="closeMenu()">Agents</a>
+        </li>
+        <li>
+          <a routerLink="/workflows" routerLinkActive="active" (click)="closeMenu()">Workflows</a>
+        </li>
+        <li>
+          <a routerLink="/shop" routerLinkActive="active" (click)="closeMenu()">Pricing</a>
+        </li>
+        <li>
+          <a routerLink="/conatct" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+        </li>
+      </ul>
+
+      <div class="nav-cta">
+        <button class="btn btn-primary" routerLink="/register" (click)="closeMenu()">
+          Get Started
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>

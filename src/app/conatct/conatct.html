@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact The Council</title>
+  </head>
+  <body>
+    <div class="spline-fixed-bg">
+      <iframe
+        src="https://my.spline.design/100followersfocus-gnEy9fEQN1LMdClg8Psc1Rzt/"
+        frameborder="0"
+        width="100%"
+        height="100%"
+      ></iframe>
+      <div class="bg-overlay"></div>
+    </div>
+
+    <main class="contact-page-content">
+      <section class="team-intro-section animate-block delay-1">
+        <div class="glass-container text-center">
+          <h1>Meet the Focus Group</h1>
+          <p class="funny-subtext">
+            We assure you, our entire team is ready to review your message.
+            <br />Don't be intimidated by the intense staring. They just really love feedback.
+          </p>
+        </div>
+      </section>
+
+      <section class="form-section animate-block delay-2">
+        <div class="glass-container form-container" id="contactFormCard">
+          <h2>Send a Transmission</h2>
+          <p>They are waiting...</p>
+
+          <form class="smooth-form">
+            <div class="input-group">
+              <label for="name">Who are you?</label>
+              <input type="text" id="name" class="glass-input" placeholder="John Doe" />
+            </div>
+
+            <div class="input-group">
+              <label for="email">How do we reply?</label>
+              <input type="email" id="email" class="glass-input" placeholder="john@example.com" />
+            </div>
+
+            <div class="input-group">
+              <label for="message">What is the secret message?</label>
+              <textarea
+                id="message"
+                rows="5"
+                class="glass-input"
+                placeholder="Type slowly, they are reading over your shoulder..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-glow">Deploy Message!</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const inputs = document.querySelectorAll('.glass-input');
+      const formCard = document.getElementById('contactFormCard');
+
+      inputs.forEach((input) => {
+        input.addEventListener('focus', () => {
+          formCard.classList.add('calculating');
+        });
+        input.addEventListener('blur', () => {
+          formCard.classList.remove('calculating');
+        });
+      });
+    </script>
+  </body>
+</html>
